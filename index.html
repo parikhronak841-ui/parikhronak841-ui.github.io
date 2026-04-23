@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ronak Parikh | Finance & Data Analytics Professional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a0f1e;
+      --navy2: #111827;
+      --gold: #c9a84c;
+      --gold-light: #e8c96b;
+      --cream: #f5f0e8;
+      --text: #e8e2d9;
+      --muted: #8a8fa8;
+      --card: #141c2e;
+      --border: rgba(201,168,76,0.2);
+      --accent: #1e3a5f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      top: 10%; right: -100px;
+      z-index: 0;
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.9rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--cream);
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .hero-name span {
+      color: var(--gold);
+      position: relative;
+    }
+
+    .hero-name span::after {
+      content: '';
+      position: absolute;
+      bottom: 4px; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    .hero-titles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1.5rem 0 2rem;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-title-pill {
+      background: rgba(201,168,76,0.1);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.8;
+      animation: fadeUp 0.8s 0.3s ease both;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.85rem 2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.8s 0.5s ease both;
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: left; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 3rem;
+      line-height: 1.2;
+    }
+
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 1.02rem;
+    }
+
+    .about-text p strong { color: var(--text); }
+
+    .about-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .info-icon {
+      font-size: 1.2rem;
+      color: var(--gold);
+      min-width: 24px;
+      margin-top: 2px;
+    }
+
+    .info-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .info-val { font-size: 0.95rem; color: var(--text); }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.8rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .skill-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-3px); }
+    .skill-card:hover::before { opacity: 1; }
+
+    .skill-category {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.15);
+      color: var(--text);
+      padding: 0.25rem 0.7rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* EXPERIENCE */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3rem 2.5rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.15rem;
+      top: 6px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--navy);
+      box-shadow: 0 0 12px rgba(201,168,76,0.5);
+    }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+    }
+
+    .timeline-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-company {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .timeline-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .timeline-bullets li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .timeline-bullets li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    /* EDUCATION & CERTS */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.8rem;
+      transition: all 0.3s;
+    }
+
+    .edu-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-3px); }
+
+    .edu-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+
+    .edu-school {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-detail {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* CONTACT */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-text p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .contact-link-icon { font-size: 1.2rem; color: var(--gold); }
+
+    .contact-link-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 2px;
+    }
+
+    .contact-link-val { font-size: 0.9rem; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero, section { padding: 5rem 1.5rem 3rem; }
+      .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-stats { gap: 1.5rem; }
+    }
+
+    /* OPEN TO BANNER */
+    .open-banner {
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      z-index: 99;
+      background: linear-gradient(90deg, rgba(201,168,76,0.15), rgba(201,168,76,0.08), rgba(201,168,76,0.15));
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .open-banner-inner {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.45rem 2rem;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+      width: max-content;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .open-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: blink 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .open-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      letter-spacing: 1.5px;
+    }
+
+    /* Adjust hero padding for double bar */
+    .hero { padding-top: 10rem; }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .proj-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.8rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .proj-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+    .proj-card:hover::after { opacity: 1; }
+
+    .proj-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .proj-icon { font-size: 1.8rem; }
+
+    .proj-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .proj-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--cream);
+      margin-bottom: 0.7rem;
+      line-height: 1.3;
+    }
+
+    .proj-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">R. Parikh</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- OPEN TO BANNER -->
+  <div class="open-banner">
+    <div class="open-banner-inner">
+      <span class="open-dot"></span>
+      <span class="open-text">Open to Work &nbsp;·&nbsp; Data Analyst &nbsp;·&nbsp; Business Analyst &nbsp;·&nbsp; AML / KYC Compliance &nbsp;·&nbsp; Fraud Investigation &nbsp;·&nbsp; Ontario & Remote &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+      <span class="open-dot"></span>
+      <span class="open-text">Open to Work &nbsp;·&nbsp; Data Analyst &nbsp;·&nbsp; Business Analyst &nbsp;·&nbsp; AML / KYC Compliance &nbsp;·&nbsp; Fraud Investigation &nbsp;·&nbsp; Ontario & Remote &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Finance · Analytics · Compliance</div>
+      <h1 class="hero-name">Ronak<br><span>Parikh</span></h1>
+      <div class="hero-titles">
+        <span class="hero-title-pill">Data Analyst</span>
+        <span class="hero-title-pill">Business Analyst</span>
+        <span class="hero-title-pill">AML / KYC Compliance</span>
+        <span class="hero-title-pill">Payroll Administration</span>
+        <span class="hero-title-pill">Fraud Investigation</span>
+      </div>
+      <p class="hero-desc">
+        Finance professional with hands-on banking, compliance, and analytics experience. Trilingual in English, Hindi & Gujarati. Pursuing ACAMS certification and IBM Data Analyst credentials — ready to add immediate value in financial services or data-driven roles.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Get In Touch</a>
+        <a href="#experience" class="btn-outline">View Experience</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years in Finance</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Languages</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">ACAMS</div>
+          <div class="stat-label">In Progress</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Analytics Tools</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="reveal">
+      <div class="section-label">01 — About</div>
+      <div class="section-title">Who I Am</div>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>
+          I'm a <strong>finance and analytics professional</strong> based in Orangeville, Ontario, with a background spanning retail banking, compliance, administration, and data analytics. My foundation is a <strong>Business Administration diploma in Finance</strong> from Conestoga College, bolstered by an IFIC Mutual Fund License.
+        </p>
+        <p>
+          My career at <strong>TD Canada Trust</strong> gave me hands-on experience in client advisory, financial transactions, AML/fraud awareness, and regulatory compliance — directly applicable to compliance analyst, fraud investigator, and BA roles in financial services.
+        </p>
+        <p>
+          I'm actively building on that foundation through the <strong>IBM Data Analyst Professional Certificate</strong> on Coursera and MIIT's Data Analytics program — developing real skills in SQL, Power BI, Python, Tableau, and Cognos Analytics, with hands-on capstone projects.
+        </p>
+      </div>
+      <div class="about-info">
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Location</div>
+            <div class="info-val">Orangeville, Ontario, Canada</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📧</div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-val">parikhronak841@gmail.com</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-val">226-988-7773</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🌐</div>
+          <div>
+            <div class="info-label">Languages</div>
+            <div class="info-val">English · Hindi · Gujarati</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🎓</div>
+          <div>
+            <div class="info-label">Credentials</div>
+            <div class="info-val">IFIC Licensed · ACAMS (In Progress) · IBM Data Analyst (In Progress)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="reveal">
+      <div class="section-label">02 — Skills</div>
+      <div class="section-title">What I Bring</div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-category">Analytics & BI</div>
+        <div class="skill-title">Data & Reporting</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Cognos Analytics</span>
+          <span class="skill-tag">Looker Studio</span>
+          <span class="skill-tag">Excel / Pivot Tables</span>
+          <span class="skill-tag">Python (basic)</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-category">Finance & Banking</div>
+        <div class="skill-title">Financial Operations</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AML / ATF</span>
+          <span class="skill-tag">KYC</span>
+          <span class="skill-tag">Mutual Funds (IFIC)</span>
+          <span class="skill-tag">Fraud Detection</span>
+          <span class="skill-tag">Regulatory Compliance</span>
+          <span class="skill-tag">SWIFT / ISO 20022</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-category">Business & Admin</div>
+        <div class="skill-title">Operations & Process</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Business Analysis</span>
+          <span class="skill-tag">CRM Systems</span>
+          <span class="skill-tag">Microsoft Office 365</span>
+          <span class="skill-tag">Process Documentation</span>
+          <span class="skill-tag">Reporting & Dashboards</span>
+          <span class="skill-tag">Stakeholder Communication</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-category">Soft Skills</div>
+        <div class="skill-title">Professional Strengths</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Trilingual</span>
+          <span class="skill-tag">Client Advisory</span>
+          <span class="skill-tag">Team Leadership</span>
+          <span class="skill-tag">Attention to Detail</span>
+          <span class="skill-tag">Problem Solving</span>
+          <span class="skill-tag">Cross-functional Collaboration</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="reveal">
+      <div class="section-label">03 — Experience</div>
+      <div class="section-title">Career Journey</div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Aug 2023 – Feb 2026</div>
+        <div class="timeline-role">Personal Banking Associate</div>
+        <div class="timeline-company">TD Canada Trust · Orangeville, ON</div>
+        <ul class="timeline-bullets">
+          <li>Advised clients on financial products including mutual funds, GICs, and credit solutions aligned with individual goals.</li>
+          <li>Identified and flagged suspicious transactions in line with AML/ATF policies, supporting a culture of compliance.</li>
+          <li>Managed complex financial transactions, account maintenance, and exception handling with accuracy.</li>
+          <li>Leveraged CRM systems and data to personalize client outreach and improve engagement metrics.</li>
+          <li>Mentored junior associates and contributed to team process improvements.</li>
+        </ul>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2021 – 2023</div>
+        <div class="timeline-role">Customer Experience Associate</div>
+        <div class="timeline-company">TD Canada Trust · Orangeville, ON</div>
+        <ul class="timeline-bullets">
+          <li>Delivered high-quality customer service for day-to-day banking needs including deposits, withdrawals, and transfers.</li>
+          <li>Maintained teller accuracy and cash-handling integrity across high-volume transactions.</li>
+          <li>Cross-sold banking products by identifying needs through active listening and discovery conversations.</li>
+        </ul>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Prior Experience</div>
+        <div class="timeline-role">Administrative Assistant</div>
+        <div class="timeline-company">Elite Masonry Construction Inc · Ontario</div>
+        <ul class="timeline-bullets">
+          <li>Managed scheduling, documentation, and vendor correspondence for a construction firm.</li>
+          <li>Handled payroll support, invoicing, and expense reporting using MS Office tools.</li>
+        </ul>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Prior Experience</div>
+        <div class="timeline-role">Customer Service Supervisor</div>
+        <div class="timeline-company">Quesada Burritos & Tacos · Ontario</div>
+        <ul class="timeline-bullets">
+          <li>Supervised a team of front-line staff, coordinating scheduling and daily operations.</li>
+          <li>Resolved customer escalations and maintained service quality standards.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="reveal">
+      <div class="section-label">04 — Education & Credentials</div>
+      <div class="section-title">Learning & Growth</div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-school">Conestoga College</div>
+        <div class="edu-degree">Business Administration – Finance</div>
+        <div class="edu-detail">Diploma · Kitchener, ON</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-icon">📊</div>
+        <div class="edu-school">IBM / Coursera</div>
+        <div class="edu-degree">IBM Data Analyst Professional Certificate</div>
+        <div class="edu-detail">In Progress · SQL, Python, Power BI, Tableau, Cognos</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-icon">🏦</div>
+        <div class="edu-school">IFIC</div>
+        <div class="edu-degree">Mutual Funds License</div>
+        <div class="edu-detail">Licensed · Canadian Securities Regulatory Framework</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-icon">🔍</div>
+        <div class="edu-school">ACAMS</div>
+        <div class="edu-degree">CAMS – Certified AML Specialist</div>
+        <div class="edu-detail">In Progress · Anti-Money Laundering Certification</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="reveal">
+      <div class="section-label">05 — Projects & Work Samples</div>
+      <div class="section-title">What I've Built</div>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card reveal">
+        <div class="proj-header">
+          <div class="proj-icon">📈</div>
+          <div class="proj-badge">IBM Capstone</div>
+        </div>
+        <div class="proj-title">Tesla & GameStop Stock Analysis</div>
+        <div class="proj-desc">Extracted and visualized stock/revenue data for Tesla and GameStop using Python (yfinance, BeautifulSoup) and Plotly dashboards — a core deliverable of the IBM Data Analyst Certificate.</div>
+        <div class="proj-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">yfinance</span>
+          <span class="skill-tag">Plotly</span>
+          <span class="skill-tag">Data Visualization</span>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-header">
+          <div class="proj-icon">🤖</div>
+          <div class="proj-badge">Personal Project</div>
+        </div>
+        <div class="proj-title">Vibe Prospector — AI Job Evaluator</div>
+        <div class="proj-desc">Built an AI-powered web app that parses job postings, scores fit, and surfaces ATS keywords — designed to streamline high-volume job searches using real-time AI analysis.</div>
+        <div class="proj-tags">
+          <span class="skill-tag">AI / LLM</span>
+          <span class="skill-tag">Web App</span>
+          <span class="skill-tag">Workflow Automation</span>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-header">
+          <div class="proj-icon">📊</div>
+          <div class="proj-badge">IBM Certificate</div>
+        </div>
+        <div class="proj-title">Excel & Cognos Analytics Dashboards</div>
+        <div class="proj-desc">Created multi-sheet Excel dashboards with pivot tables, charts, and KPI summaries, and built interactive Cognos Analytics reports as part of IBM's Data Analyst curriculum.</div>
+        <div class="proj-tags">
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">Cognos Analytics</span>
+          <span class="skill-tag">Pivot Tables</span>
+          <span class="skill-tag">KPI Reporting</span>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-header">
+          <div class="proj-icon">🗄️</div>
+          <div class="proj-badge">MIIT Program</div>
+        </div>
+        <div class="proj-title">SQL Database Queries & Stored Procedures</div>
+        <div class="proj-desc">Practised advanced SQL in MySQL Workbench — writing stored procedures, date functions, joins, and aggregation queries as part of MIIT's Data Analytics program (started Feb 2026).</div>
+        <div class="proj-tags">
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">MySQL Workbench</span>
+          <span class="skill-tag">Stored Procedures</span>
+          <span class="skill-tag">Data Querying</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="reveal">
+      <div class="section-label">06 — Contact</div>
+      <div class="section-title">Let's Connect</div>
+    </div>
+    <div class="contact-wrapper reveal">
+      <div class="contact-text">
+        <p>
+          I'm actively exploring opportunities in <strong>Data Analytics, Business Analysis, AML/KYC Compliance,</strong> and <strong>Fraud Investigation</strong> across Ontario and remotely.
+        </p>
+        <p>
+          Whether you're a recruiter, hiring manager, or just want to connect — I'd love to hear from you. I'm trilingual in English, Hindi, and Gujarati, and open to roles that value bilingual communication.
+        </p>
+        <a href="mailto:parikhronak841@gmail.com" class="btn-primary" style="display:inline-block; margin-top: 0.5rem;">Send an Email</a>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:parikhronak841@gmail.com" class="contact-link">
+          <span class="contact-link-icon">✉️</span>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">parikhronak841@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:2269887773" class="contact-link">
+          <span class="contact-link-icon">📞</span>
+          <div>
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-val">226-988-7773</div>
+          </div>
+        </a>
+        <div class="contact-link" style="cursor:default">
+          <span class="contact-link-icon">📍</span>
+          <div>
+            <div class="contact-link-label">Location</div>
+            <div class="contact-link-val">Orangeville, Ontario, Canada</div>
+          </div>
+        </div>
+        <div class="contact-link" style="cursor:default">
+          <span class="contact-link-icon">🌐</span>
+          <div>
+            <div class="contact-link-label">Languages</div>
+            <div class="contact-link-val">English · हिन्दी · ગુજરાતી</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Designed & built with care · <span>Ronak Parikh</span> · Orangeville, ON · 2026</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+
+    // Active nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
